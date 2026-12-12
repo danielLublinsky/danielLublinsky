@@ -1,119 +1,128 @@
 {
   "name": "Daniel Lublinsky",
-  "title": "Software Engineer",
+  "title": "Senior Software Engineer",
   "contact": {
     "location": "Beersheva, Israel",
     "phone": "0532409905",
     "email": "daniellublinsky39@gmail.com",
     "github": "github.com/danielLublinsky",
-    "linkedin": "linkedin.com/in/daniel-lublinsky"
+    "linkedin": "linkedin.com/in/daniel-lublinsky-15897a265"
   },
   "skills": [
     {
-      "group": "General",
+      "group": "Backend & Data",
       "items": [
-        ".NET Framework (VB / C#)",
-        "Microsoft SQL Server",
-        "Python, Node, React, Next.js",
-        "Rust, C / C++"
+        ".NET, ASP.NET, FastAPI, Node.js",
+        "SQL Server: bulk loading, locking",
+        "BigQuery, DuckDB",
+        "React, Next.js",
+        "Linux / UNIX, Windows Server"
       ]
     },
     {
-      "group": "Cloud",
+      "group": "Cloud & Identity",
       "items": [
-        "Google Cloud — BQ, Vertex",
-        "Cloud Run, Docker",
-        "NGINX, IIS, Windows Servers"
+        "Google Cloud: IAM, Vertex AI,",
+        "Cloud Run, Cloud Storage",
+        "AWS: IAM, S3, SES",
+        "Microsoft Entra, OIDC, SSO",
+        "DNS, certificates, keys",
+        "Docker, OpenShift, NGINX, IIS",
+        "Closed-network deployments"
       ]
     },
     {
-      "group": "AI & Data",
+      "group": "AI & Agents",
       "items": [
-        "RAG, embeddings, decision trees",
-        "Multi-agent orchestration",
-        "Context management",
-        "Evaluations, fine tuning"
+        "Multi-agent flows, MCP servers",
+        "Context engineering, RAG, CAG",
+        "Semantic search, embeddings",
+        "Evals, LoRA tuning"
       ]
     },
     {
-      "group": "OS & Low level",
+      "group": "Languages",
       "items": [
-        "Arch Linux, Red Hat, OpenShift",
-        "x86 ASM, UNIX internals",
-        "File systems, BIOS & bootloaders"
+        "Python, TypeScript, SQL",
+        "C#, VB.NET, VBA",
+        "Rust, C / C++, x86 ASM"
       ]
     },
     {
-      "group": "Development",
+      "group": "Security",
       "items": [
-        "Claude Code, Herdr, Muse",
-        "Agents, plugins & MCP tooling",
-        "Jupyter, Git"
+        "Network attacks, spoofing, CTF",
+        "Reverse engineering, cryptography",
+        "Agent security, access control"
       ]
     }
   ],
   "experience": [
     {
       "company": "Contiki I.T",
-      "dates": "Sep 2022 - present (4 yrs 2 mos)",
-      "meta": "Full-time • Remote",
+      "dates": "Sep 2022 - present (4 yrs 4 mos)",
       "roles": [
         {
           "title": "Lead AI Engineer",
-          "dates": "Aug 2025 - present · 1 yr 3 mos",
+          "dates": "Aug 2025 - present",
           "bullets": [
-            "Built end-to-end a BI AI retrieval system with RAG, CAG, Gemini, BigQuery, GQL, fine-tuning.",
-            "Large-scale financial data modeling over 1M+ rows: OBS hierarchies, grouping dimensions, BigQuery pipelines, semantic search over org structures.",
-            "Designed a multi-agent reasoning harness with orchestration, decision trees, routers, context tools.",
-            "Safety evaluations, hallucination detection, openevals & LangSmith, performance optimization."
+            "Built a BI retrieval system and chat UI serving 50+ enterprise customers: RAG, CAG, Gemini, text-to-SQL, graph queries and automated CFO reports.",
+            "Designed a multi-agent harness: orchestration, routers, decision trees, context engineering, MCP servers for databases, documents and business systems.",
+            "Built BigQuery pipelines and models over 1M+ rows: semantic search, embeddings, BigQuery ML, AI functions and anomaly detection.",
+            "Fine-tuned Gemma (LoRA) and Gemini; built evaluations, hallucination detection and monitoring to improve accuracy and latency.",
+            "Secured agents on sensitive data: data partitioning, roles and access control.",
+            "Design and run multi-client production services on Google Cloud and AWS: IAM, Microsoft identity, DNS, certificates and keys."
           ],
-          "skills": ["Python", "TypeScript", "SQL", "MCP", "BigQuery", "Orchestration", "Graph Query", "RAG", "Context AG"]
+          "skills": ["Python", "TypeScript", "SQL", "MCP", "RAG", "Context Engineering", "Gemini", "BigQuery", "GCP", "AWS"]
         },
         {
           "title": ".NET Engineer",
-          "dates": "Sep 2022 - present • South District, Israel",
+          "dates": "Sep 2022",
           "bullets": [
-            "Built SQL Server data ingestion pipelines using ODBC/OLE DB, for large-scale financial data.",
-            "Architected multi-threaded .NET engines and used dump analysis to resolve deadlocks and memory leaks.",
-            "Developing large legacy software, optimizing I/O, ExcelComs, dependency injections, PowerPivot, API integrations."
-          ],
-          "skills": ["C#", "VB.NET", "PowerShell", "Multithreading", "ODBC / OLE DB", "SQL Server", "DuckDB", "ERP APIs"]
+            "Architected multi-threaded VB.NET / C# data-loading and PowerPivot engines.",
+            "Built SQL Server bulk loading over ODBC / OLE DB; fixed locking issues.",
+            "Resolved .NET deadlocks and memory leaks via dump analysis.",
+            "Built PowerPivot models, pivot reports, Excel macros and VBA / COM add-ins.",
+            "Modernized legacy code (VB.NET to C#); integrated ERP, SOAP and SMTP."
+          ]
         }
       ]
     },
     {
       "company": "IAF Flight Test Center",
       "dates": "Dec 2023 - Nov 2026 (3 yrs)",
-      "meta": "Lead Software Engineer • Israeli Air Force • Mandatory military service",
+      "meta": "Lead Software Engineer",
       "bullets": [
-        "Built FastAPI / .ASP backends to interpret black boxes and model aircraft avionic blocks for ML analysis.",
-        "Data & load heavy Debriefing and Decoding system integrating WASM, DuckDB, Jupyter kernels and NGINX.",
-        "Developed ML change point detection, regression and anomaly detection across timescale data."
+        "Architected and built a data-heavy React system for decoding and debriefing flight data, unifying sources into one queryable layer for aerospace engineers.",
+        "Built FastAPI, ASP.NET, Node.js and RabbitMQ backends that interpret black boxes and model avionic blocks, with anomaly and change-point detection.",
+        "Sped up analysis of millions of rows with DuckDB in WASM and columnar files.",
+        "Built the security layer: OIDC / SSO, role-based and data-level permissions, service-to-service authentication, TLS and isolated Jupyter kernels.",
+        "Enabled custom analysis in Jupyter and Lua, with AI tools that help write scripts.",
+        "Ran production on OpenShift with CI/CD, and mentored developers."
       ],
-      "skills": ["Python", "C#", "JavaScript / TypeScript", "ASP.NET", "FastAPI", "React", "WASM", "OpenShift", "Jupyter"]
+      "skills": ["Python", "C#", "TypeScript", "Node.js", "FastAPI", "React", "RabbitMQ", "WASM", "OpenShift", "OIDC / SSO"]
     },
     {
       "company": "Freelance Full Stack",
-      "dates": "Jan 2021 - Aug 2022 (1 yr 7 mos)",
+      "dates": "Jan 2021 - Aug 2022 (1 yr 8 mos)",
       "meta": "Independent Developer",
       "bullets": [
-        "Developed and maintained full-stack applications for multiple clients (blogs, websites & apps).",
-        "Developed iOS applications in Swift, integrating native Android features and APIs."
-      ],
-      "skills": ["Swift", "JavaScript", "React", "Next.js", "Node.js", "SQLite", "Firebase"]
+        "Built full-stack sites and apps for clients; published Swift iOS apps (App Store).",
+        "Delivered end to end: Node.js, SQLite, Firebase, auth, payments, deployment."
+      ]
     }
   ],
   "projects": [
     {
       "name": "Unix-style 32-bit OS",
-      "description": "A 32-bit operating system. The operating system features a FAT16 file system, a two-stage bootloader, a physical memory manager, and a command shell written in C and Assembly."
+      "description": "32-bit OS in C and x86 Assembly: two-stage bootloader, interrupts, device drivers, virtual memory with paging, system calls, FAT16 file system and a shell."
     },
     {
       "name": "FPV Drone Lab",
-      "description": "Quadcopters built from bare frames — ESC/motor soldering, wiring, flight-controller and VTX integration. Betaflight firmware contributions, EdgeTX Lua scripting, ExpressLRS link protocols, and PID and filter tuning."
+      "description": "Self-built quadcopters with Raspberry Pi and ESP32 onboard: computer vision for object tracking and landing markers, own code sending flight commands, GPS rescue, EdgeTX Lua scripts and Blackbox log tuning."
     }
   ],
-  "background": "I am an American software engineer with 5+ years of experience building backends, full-stack applications, data-intensive systems, and AI harnesses and pipelines. Hands-on with TypeScript, .NET, Python, SQL, GCP & AWS. Fluent in Hebrew, English, and Russian.",
+  "background": "American senior software engineer with 5+ years of experience. I build backend, data, cloud, AI and low-level systems (.NET, Python, GCP, AWS), an operating system in C and Assembly, and drones. Fluent in Hebrew, English, Russian and Arch.",
   "education": [
     {
       "school": "The Open University of Israel",
@@ -122,18 +131,15 @@
     },
     {
       "school": "Magshimim",
-      "degree": "Pre-military cyber program",
+      "degree": "National cyber education",
       "dates": "Oct 2021 - Aug 2023",
-      "note": "Low-level programming, hardware systems and networking."
+      "note": "C / C++, networking and security: sockets, threads, Windows internals, network attacks, packet analysis, reverse engineering, cryptography."
     }
   ],
   "volunteering": [
     {
-      "role": "Visiting Lecturer",
-      "org": "Magshimim",
-      "field": "Education",
-      "note": "Lecturing students on cyber & networking concepts, helping them manage their time and giving supportive advice to push education.",
-      "length": "1 year",
+      "role": "Visiting Lecturer, Magshimim",
+      "note": "Taught students cyber and networking concepts for a year, and helped them manage their time.",
       "tag": "Volunteering"
     }
   ]

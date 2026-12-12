@@ -44,6 +44,12 @@ const bullets = (list = []) =>
 const jobSkills = (skills = []) =>
   skills.length ? `<div class="job-skills">[${skills.map(rich).join(', ')}]</div>` : '';
 
+// email / profile URLs in the contact bar become clickable links in the PDF
+const contactLink = (b) => {
+  const href = /@/.test(b) ? `mailto:${b}` : /^[\w.-]+\.com\//.test(b) ? `https://${b}` : null;
+  return href ? `<a href="${esc(href)}">${esc(b)}</a>` : esc(b);
+};
+
 /* ─────────────────────────── styles ─────────────────────────── */
 
 const CSS = `
@@ -56,7 +62,7 @@ const CSS = `
   --faint:   #9aa1ad;
   --rule:    #dfe3ea;
   --page-x:  14mm;
-  --page-y:  9mm;
+  --page-y:  8mm;
 }
 
 @page { size: A4; margin: 0; }
@@ -65,7 +71,7 @@ html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
 body {
   font-family: "Segoe UI", "Inter", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-  font-size: 8.2pt;
+  font-size: 9pt;
   line-height: 1.32;
   color: var(--text);
   background: #fff;
@@ -75,17 +81,18 @@ body {
 
 /* ── header ── */
 .contact-bar {
-  display: flex; flex-wrap: wrap; gap: 0 1.5rem; justify-content: space-between;
+  display: flex; flex-wrap: wrap; gap: 0 1rem; justify-content: space-between;
   font-size: 7.6pt; color: var(--muted); letter-spacing: .012em;
   padding-bottom: .55rem; border-bottom: 1px solid var(--rule);
 }
 .contact-bar span { white-space: nowrap; }
+.contact-bar a { color: inherit; text-decoration: none; }
 
-.identity { margin: .9rem 0 .8rem; }
+.identity { margin: .7rem 0 .7rem; }
 .name { font-size: 23.5pt; font-weight: 700; letter-spacing: -.018em; line-height: 1.05; }
 .job-title {
-  margin-top: .3rem; font-size: 8.4pt; font-weight: 600;
-  text-transform: uppercase; letter-spacing: .26em; color: var(--accent);
+  margin-top: .3rem; font-size: 9pt; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .24em; color: var(--accent);
 }
 
 /* ── two-column body ── */
@@ -93,24 +100,24 @@ body {
 
 .section-label {
   font-size: 8pt; font-weight: 700; text-transform: uppercase; letter-spacing: .2em;
-  color: var(--text); padding-bottom: .3rem; margin-bottom: .75rem;
+  color: var(--text); padding-bottom: .3rem; margin-bottom: .55rem;
   border-bottom: 2px solid var(--accent);
 }
 .block + .block { margin-top: .75rem; }
 
 /* ── skills (left rail) ── */
 .skill-group + .skill-group { margin-top: .48rem; }
-.skill-group-name { font-size: 8.3pt; font-weight: 700; color: var(--accent); margin-bottom: .14rem; }
-.skill-list { list-style: none; font-size: 8.4pt; color: #3b4047; }
+.skill-group-name { font-size: 9pt; font-weight: 700; color: var(--accent); margin-bottom: .14rem; }
+.skill-list { list-style: none; font-size: 8.8pt; color: #3b4047; }
 .skill-list li { line-height: 1.36; }
 
 /* ── experience ── */
 .exp { break-inside: avoid; }
-.exp + .exp { margin-top: .6rem; padding-top: .6rem; border-top: 1px solid var(--rule); }
+.exp + .exp { margin-top: .5rem; padding-top: .5rem; border-top: 1px solid var(--rule); }
 .exp-line1 { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
-.exp-company { font-size: 9.8pt; font-weight: 700; }
-.exp-dates { font-size: 7.8pt; color: var(--muted); white-space: nowrap; }
-.exp-meta { font-size: 8.2pt; color: var(--muted); margin-top: .08rem; }
+.exp-company { font-size: 10.4pt; font-weight: 700; }
+.exp-dates { font-size: 8.4pt; color: var(--muted); white-space: nowrap; }
+.exp-meta { font-size: 8.8pt; color: var(--muted); margin-top: .08rem; }
 
 /* nested roles under one employer */
 .roles { margin-top: .5rem; padding-left: .85rem; }
@@ -121,49 +128,42 @@ body {
   width: 4.6pt; height: 4.6pt; border-radius: 50%; box-sizing: border-box;
   background: #fff; border: 1.3pt solid var(--accent);
 }
-/* hairline connector, drawn dot-to-dot so it stops at the last role */
-.role::after {
-  content: ''; position: absolute;
-  left: calc(-.85rem + 2.07pt); width: .45pt;
-  top: 8.4pt; bottom: calc(-.6rem - 3.8pt);
-  background: rgba(42,92,255,.3);
-}
-.role:last-child::after { display: none; }
 .role-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
-.role-title { font-size: 8.9pt; font-weight: 650; }
-.role-dates { font-size: 7.6pt; color: var(--faint); white-space: nowrap; }
+.role-title { font-size: 9.6pt; font-weight: 650; }
+.role-dates { font-size: 8.2pt; color: var(--faint); white-space: nowrap; }
 
 .bullets { list-style: none; margin-top: .3rem; }
-.bullets li { position: relative; padding-left: .72rem; margin-bottom: .1rem; color: #3b4047; }
+.bullets li { position: relative; padding-left: .72rem; margin-bottom: 0.15rem; font-size: 9.5pt; line-height: 1.25; color: #3b4047; }
+.bullets li:last-child { margin-bottom: 0; }
 .bullets li::before { content: '•'; position: absolute; left: 0; color: var(--accent); }
 
-.job-skills { margin-top: .22rem; font-size: 7.6pt; color: var(--muted); }
+.job-skills { margin-top: .2rem; font-size: 8.2pt; color: var(--muted); }
 
 /* ── projects ── */
 .project { break-inside: avoid; }
-.project + .project { margin-top: .5rem; }
-.project-name { font-size: 9pt; font-weight: 700; }
+.project + .project { margin-top: .35rem; }
+.project-name { font-size: 9.6pt; font-weight: 700; }
 .project-desc { color: #3b4047; margin-top: .12rem; }
 .project-link { font-size: 7.4pt; color: var(--accent); overflow-wrap: anywhere; margin-top: .15rem; display: block; }
 
 /* ── education + volunteering (same compact sidebar shape) ── */
 .edu, .vol { break-inside: avoid; }
 .edu + .edu { margin-top: .62rem; }
-.edu-school { font-size: 8.4pt; font-weight: 700; }
-.vol-role { font-size: 9pt; font-weight: 700; }
-.vol-tag { font-size: 7.8pt; font-weight: 500; color: var(--text); }
-.project + .vol, .vol + .vol { margin-top: .5rem; }
-.edu-degree { font-size: 8.2pt; color: #3b4047; margin-top: .02rem; }
+.edu-school { font-size: 9pt; font-weight: 700; }
+.vol-role { font-size: 9.6pt; font-weight: 700; }
+.vol-tag { font-size: 8.4pt; font-weight: 500; color: var(--text); }
+.project + .vol, .vol + .vol { margin-top: .35rem; }
+.edu-degree { font-size: 8.8pt; color: #3b4047; margin-top: .02rem; }
 .vol-org { color: #3b4047; margin-top: .02rem; }
-.edu-dates, .vol-field { font-size: 7.4pt; color: var(--faint); margin-top: .06rem; }
-.edu-note { font-size: 7.8pt; color: #5b6271; margin-top: .14rem; }
+.edu-dates, .vol-field { font-size: 8pt; color: var(--faint); margin-top: .06rem; }
+.edu-note { font-size: 8.4pt; color: #5b6271; margin-top: .14rem; }
 .vol-note { color: #3b4047; margin-top: .12rem; }
 
 /* ── full-width bands below the two columns ── */
-.band { margin-top: .75rem; padding-top: .6rem; border-top: 1px solid var(--rule); break-inside: avoid; }
+.band { margin-top: .55rem; padding-top: .5rem; border-top: 1px solid var(--rule); break-inside: avoid; }
 
 /* ── background (top of page, above the columns) ── */
-.background { margin-bottom: .85rem; }
+.background { margin-bottom: 1.0rem; }
 .background p { color: #3b4047; }
 .background p + p { margin-top: .35rem; }
 
@@ -268,7 +268,7 @@ function renderHTML(cv) {
 <body>
 <div class="page">
 
-  <div class="contact-bar">${contactBits.map((b) => `<span>${esc(b)}</span>`).join('')}</div>
+  <div class="contact-bar">${contactBits.map((b) => `<span>${contactLink(b)}</span>`).join('')}</div>
 
   <div class="identity">
     <div class="name">${esc(cv.name)}</div>
@@ -276,7 +276,6 @@ function renderHTML(cv) {
   </div>
 
   ${bgParagraphs.length ? `<div class="background">
-    <div class="section-label">Background</div>
     ${bgParagraphs.map((p) => `<p>${rich(p)}</p>`).join('')}
   </div>` : ''}
 

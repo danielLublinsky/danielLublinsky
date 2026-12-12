@@ -13,7 +13,7 @@
   --faint:   #9aa1ad;
   --rule:    #dfe3ea;
   --page-x:  14mm;
-  --page-y:  9mm;
+  --page-y:  8mm;
 }
 
 @page { size: A4; margin: 0; }
@@ -22,7 +22,7 @@ html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
 body {
   font-family: "Segoe UI", "Inter", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-  font-size: 8.2pt;
+  font-size: 9pt;
   line-height: 1.32;
   color: var(--text);
   background: #fff;
@@ -32,17 +32,18 @@ body {
 
 /* ── header ── */
 .contact-bar {
-  display: flex; flex-wrap: wrap; gap: 0 1.5rem; justify-content: space-between;
+  display: flex; flex-wrap: wrap; gap: 0 1rem; justify-content: space-between;
   font-size: 7.6pt; color: var(--muted); letter-spacing: .012em;
   padding-bottom: .55rem; border-bottom: 1px solid var(--rule);
 }
 .contact-bar span { white-space: nowrap; }
+.contact-bar a { color: inherit; text-decoration: none; }
 
-.identity { margin: .9rem 0 .8rem; }
+.identity { margin: .7rem 0 .7rem; }
 .name { font-size: 23.5pt; font-weight: 700; letter-spacing: -.018em; line-height: 1.05; }
 .job-title {
-  margin-top: .3rem; font-size: 8.4pt; font-weight: 600;
-  text-transform: uppercase; letter-spacing: .26em; color: var(--accent);
+  margin-top: .3rem; font-size: 9pt; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .24em; color: var(--accent);
 }
 
 /* ── two-column body ── */
@@ -50,24 +51,24 @@ body {
 
 .section-label {
   font-size: 8pt; font-weight: 700; text-transform: uppercase; letter-spacing: .2em;
-  color: var(--text); padding-bottom: .3rem; margin-bottom: .75rem;
+  color: var(--text); padding-bottom: .3rem; margin-bottom: .55rem;
   border-bottom: 2px solid var(--accent);
 }
 .block + .block { margin-top: .75rem; }
 
 /* ── skills (left rail) ── */
 .skill-group + .skill-group { margin-top: .48rem; }
-.skill-group-name { font-size: 8.3pt; font-weight: 700; color: var(--accent); margin-bottom: .14rem; }
-.skill-list { list-style: none; font-size: 8.4pt; color: #3b4047; }
+.skill-group-name { font-size: 9pt; font-weight: 700; color: var(--accent); margin-bottom: .14rem; }
+.skill-list { list-style: none; font-size: 8.8pt; color: #3b4047; }
 .skill-list li { line-height: 1.36; }
 
 /* ── experience ── */
 .exp { break-inside: avoid; }
-.exp + .exp { margin-top: .6rem; padding-top: .6rem; border-top: 1px solid var(--rule); }
+.exp + .exp { margin-top: .5rem; padding-top: .5rem; border-top: 1px solid var(--rule); }
 .exp-line1 { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
-.exp-company { font-size: 9.8pt; font-weight: 700; }
-.exp-dates { font-size: 7.8pt; color: var(--muted); white-space: nowrap; }
-.exp-meta { font-size: 8.2pt; color: var(--muted); margin-top: .08rem; }
+.exp-company { font-size: 10.4pt; font-weight: 700; }
+.exp-dates { font-size: 8.4pt; color: var(--muted); white-space: nowrap; }
+.exp-meta { font-size: 8.8pt; color: var(--muted); margin-top: .08rem; }
 
 /* nested roles under one employer */
 .roles { margin-top: .5rem; padding-left: .85rem; }
@@ -78,49 +79,42 @@ body {
   width: 4.6pt; height: 4.6pt; border-radius: 50%; box-sizing: border-box;
   background: #fff; border: 1.3pt solid var(--accent);
 }
-/* hairline connector, drawn dot-to-dot so it stops at the last role */
-.role::after {
-  content: ''; position: absolute;
-  left: calc(-.85rem + 2.07pt); width: .45pt;
-  top: 8.4pt; bottom: calc(-.6rem - 3.8pt);
-  background: rgba(42,92,255,.3);
-}
-.role:last-child::after { display: none; }
 .role-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
-.role-title { font-size: 8.9pt; font-weight: 650; }
-.role-dates { font-size: 7.6pt; color: var(--faint); white-space: nowrap; }
+.role-title { font-size: 9.6pt; font-weight: 650; }
+.role-dates { font-size: 8.2pt; color: var(--faint); white-space: nowrap; }
 
 .bullets { list-style: none; margin-top: .3rem; }
-.bullets li { position: relative; padding-left: .72rem; margin-bottom: .1rem; color: #3b4047; }
+.bullets li { position: relative; padding-left: .72rem; margin-bottom: 0.15rem; font-size: 9.5pt; line-height: 1.25; color: #3b4047; }
+.bullets li:last-child { margin-bottom: 0; }
 .bullets li::before { content: '•'; position: absolute; left: 0; color: var(--accent); }
 
-.job-skills { margin-top: .22rem; font-size: 7.6pt; color: var(--muted); }
+.job-skills { margin-top: .2rem; font-size: 8.2pt; color: var(--muted); }
 
 /* ── projects ── */
 .project { break-inside: avoid; }
-.project + .project { margin-top: .5rem; }
-.project-name { font-size: 9pt; font-weight: 700; }
+.project + .project { margin-top: .35rem; }
+.project-name { font-size: 9.6pt; font-weight: 700; }
 .project-desc { color: #3b4047; margin-top: .12rem; }
 .project-link { font-size: 7.4pt; color: var(--accent); overflow-wrap: anywhere; margin-top: .15rem; display: block; }
 
 /* ── education + volunteering (same compact sidebar shape) ── */
 .edu, .vol { break-inside: avoid; }
 .edu + .edu { margin-top: .62rem; }
-.edu-school { font-size: 8.4pt; font-weight: 700; }
-.vol-role { font-size: 9pt; font-weight: 700; }
-.vol-tag { font-size: 7.8pt; font-weight: 500; color: var(--text); }
-.project + .vol, .vol + .vol { margin-top: .5rem; }
-.edu-degree { font-size: 8.2pt; color: #3b4047; margin-top: .02rem; }
+.edu-school { font-size: 9pt; font-weight: 700; }
+.vol-role { font-size: 9.6pt; font-weight: 700; }
+.vol-tag { font-size: 8.4pt; font-weight: 500; color: var(--text); }
+.project + .vol, .vol + .vol { margin-top: .35rem; }
+.edu-degree { font-size: 8.8pt; color: #3b4047; margin-top: .02rem; }
 .vol-org { color: #3b4047; margin-top: .02rem; }
-.edu-dates, .vol-field { font-size: 7.4pt; color: var(--faint); margin-top: .06rem; }
-.edu-note { font-size: 7.8pt; color: #5b6271; margin-top: .14rem; }
+.edu-dates, .vol-field { font-size: 8pt; color: var(--faint); margin-top: .06rem; }
+.edu-note { font-size: 8.4pt; color: #5b6271; margin-top: .14rem; }
 .vol-note { color: #3b4047; margin-top: .12rem; }
 
 /* ── full-width bands below the two columns ── */
-.band { margin-top: .75rem; padding-top: .6rem; border-top: 1px solid var(--rule); break-inside: avoid; }
+.band { margin-top: .55rem; padding-top: .5rem; border-top: 1px solid var(--rule); break-inside: avoid; }
 
 /* ── background (top of page, above the columns) ── */
-.background { margin-bottom: .85rem; }
+.background { margin-bottom: 1.0rem; }
 .background p { color: #3b4047; }
 .background p + p { margin-top: .35rem; }
 
@@ -136,16 +130,15 @@ code { font-family: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, m
 <body>
 <div class="page">
 
-  <div class="contact-bar"><span>Beersheva, Israel</span><span>0532409905</span><span>daniellublinsky39@gmail.com</span><span>github.com/danielLublinsky</span><span>linkedin.com/in/daniel-lublinsky</span></div>
+  <div class="contact-bar"><span>Beersheva, Israel</span><span>0532409905</span><span><a href="mailto:daniellublinsky39@gmail.com">daniellublinsky39@gmail.com</a></span><span><a href="https://github.com/danielLublinsky">github.com/danielLublinsky</a></span><span><a href="https://linkedin.com/in/daniel-lublinsky-15897a265">linkedin.com/in/daniel-lublinsky-15897a265</a></span></div>
 
   <div class="identity">
     <div class="name">Daniel Lublinsky</div>
-    <div class="job-title">Software Engineer</div>
+    <div class="job-title">Senior Software Engineer</div>
   </div>
 
   <div class="background">
-    <div class="section-label">Background</div>
-    <p>I am an American software engineer with 5+ years of experience building backends, full-stack applications, data-intensive systems, and AI harnesses and pipelines. Hands-on with TypeScript, .NET, Python, SQL, GCP &amp; AWS. Fluent in Hebrew, English, and Russian.</p>
+    <p>American senior software engineer with 5+ years of experience. I build backend, data, cloud, AI and low-level systems (.NET, Python, GCP, AWS), an operating system in C and Assembly, and drones. Fluent in Hebrew, English, Russian and Arch.</p>
   </div>
 
   <div class="cols">
@@ -153,20 +146,20 @@ code { font-family: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, m
       <div class="block">
     <div class="section-label">Skills</div>
     <div class="skill-group">
-      <div class="skill-group-name">General</div>
-      <ul class="skill-list"><li>.NET Framework (VB / C#)</li><li>Microsoft SQL Server</li><li>Python, Node, React, Next.js</li><li>Rust, C / C++</li></ul>
+      <div class="skill-group-name">Backend &amp; Data</div>
+      <ul class="skill-list"><li>.NET, ASP.NET, FastAPI, Node.js</li><li>SQL Server: bulk loading, locking</li><li>BigQuery, DuckDB</li><li>React, Next.js</li><li>Linux / UNIX, Windows Server</li></ul>
     </div><div class="skill-group">
-      <div class="skill-group-name">Cloud</div>
-      <ul class="skill-list"><li>Google Cloud — BQ, Vertex</li><li>Cloud Run, Docker</li><li>NGINX, IIS, Windows Servers</li></ul>
+      <div class="skill-group-name">Cloud &amp; Identity</div>
+      <ul class="skill-list"><li>Google Cloud: IAM, Vertex AI,</li><li>Cloud Run, Cloud Storage</li><li>AWS: IAM, S3, SES</li><li>Microsoft Entra, OIDC, SSO</li><li>DNS, certificates, keys</li><li>Docker, OpenShift, NGINX, IIS</li><li>Closed-network deployments</li></ul>
     </div><div class="skill-group">
-      <div class="skill-group-name">AI &amp; Data</div>
-      <ul class="skill-list"><li>RAG, embeddings, decision trees</li><li>Multi-agent orchestration</li><li>Context management</li><li>Evaluations, fine tuning</li></ul>
+      <div class="skill-group-name">AI &amp; Agents</div>
+      <ul class="skill-list"><li>Multi-agent flows, MCP servers</li><li>Context engineering, RAG, CAG</li><li>Semantic search, embeddings</li><li>Evals, LoRA tuning</li></ul>
     </div><div class="skill-group">
-      <div class="skill-group-name">OS &amp; Low level</div>
-      <ul class="skill-list"><li>Arch Linux, Red Hat, OpenShift</li><li>x86 ASM, UNIX internals</li><li>File systems, BIOS &amp; bootloaders</li></ul>
+      <div class="skill-group-name">Languages</div>
+      <ul class="skill-list"><li>Python, TypeScript, SQL</li><li>C#, VB.NET, VBA</li><li>Rust, C / C++, x86 ASM</li></ul>
     </div><div class="skill-group">
-      <div class="skill-group-name">Development</div>
-      <ul class="skill-list"><li>Claude Code, Herdr, Muse</li><li>Agents, plugins &amp; MCP tooling</li><li>Jupyter, Git</li></ul>
+      <div class="skill-group-name">Security</div>
+      <ul class="skill-list"><li>Network attacks, spoofing, CTF</li><li>Reverse engineering, cryptography</li><li>Agent security, access control</li></ul>
     </div>
   </div>
       <div class="block">
@@ -178,9 +171,9 @@ code { font-family: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, m
       
     </div><div class="edu">
       <div class="edu-school">Magshimim</div>
-      <div class="edu-degree">Pre-military cyber program</div>
+      <div class="edu-degree">National cyber education</div>
       <div class="edu-dates">Oct 2021 - Aug 2023</div>
-      <div class="edu-note">Low-level programming, hardware systems and networking.</div>
+      <div class="edu-note">C / C++, networking and security: sockets, threads, Windows internals, network attacks, packet analysis, reverse engineering, cryptography.</div>
     </div>
   </div>
     </aside>
@@ -189,43 +182,43 @@ code { font-family: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, m
     <div class="exp">
       <div class="exp-line1">
         <div class="exp-company">Contiki I.T</div>
-        <div class="exp-dates">Sep 2022 - present (4 yrs 2 mos)</div>
+        <div class="exp-dates">Sep 2022 - present (4 yrs 4 mos)</div>
       </div>
-      <div class="exp-meta">Full-time • Remote</div>
+      
       
       
       <div class="roles"><div class="role">
         <div class="role-line">
           <div class="role-title">Lead AI Engineer</div>
-          <div class="role-dates">Aug 2025 - present · 1 yr 3 mos</div>
+          <div class="role-dates">Aug 2025 - present</div>
         </div>
-        <ul class="bullets"><li>Built end-to-end a BI AI retrieval system with RAG, CAG, Gemini, BigQuery, GQL, fine-tuning.</li><li>Large-scale financial data modeling over 1M+ rows: OBS hierarchies, grouping dimensions, BigQuery pipelines, semantic search over org structures.</li><li>Designed a multi-agent reasoning harness with orchestration, decision trees, routers, context tools.</li><li>Safety evaluations, hallucination detection, openevals &amp; LangSmith, performance optimization.</li></ul>
-        <div class="job-skills">[Python, TypeScript, SQL, MCP, BigQuery, Orchestration, Graph Query, RAG, Context AG]</div>
+        <ul class="bullets"><li>Built a BI retrieval system and chat UI serving 50+ enterprise customers: RAG, CAG, Gemini, text-to-SQL, graph queries and automated CFO reports.</li><li>Designed a multi-agent harness: orchestration, routers, decision trees, context engineering, MCP servers for databases, documents and business systems.</li><li>Built BigQuery pipelines and models over 1M+ rows: semantic search, embeddings, BigQuery ML, AI functions and anomaly detection.</li><li>Fine-tuned Gemma (LoRA) and Gemini; built evaluations, hallucination detection and monitoring to improve accuracy and latency.</li><li>Secured agents on sensitive data: data partitioning, roles and access control.</li><li>Design and run multi-client production services on Google Cloud and AWS: IAM, Microsoft identity, DNS, certificates and keys.</li></ul>
+        <div class="job-skills">[Python, TypeScript, SQL, MCP, RAG, Context Engineering, Gemini, BigQuery, GCP, AWS]</div>
       </div><div class="role">
         <div class="role-line">
           <div class="role-title">.NET Engineer</div>
-          <div class="role-dates">Sep 2022 - present • South District, Israel</div>
+          <div class="role-dates">Sep 2022</div>
         </div>
-        <ul class="bullets"><li>Built SQL Server data ingestion pipelines using ODBC/OLE DB, for large-scale financial data.</li><li>Architected multi-threaded .NET engines and used dump analysis to resolve deadlocks and memory leaks.</li><li>Developing large legacy software, optimizing I/O, ExcelComs, dependency injections, PowerPivot, API integrations.</li></ul>
-        <div class="job-skills">[C#, VB.NET, PowerShell, Multithreading, ODBC / OLE DB, SQL Server, DuckDB, ERP APIs]</div>
+        <ul class="bullets"><li>Architected multi-threaded VB.NET / C# data-loading and PowerPivot engines.</li><li>Built SQL Server bulk loading over ODBC / OLE DB; fixed locking issues.</li><li>Resolved .NET deadlocks and memory leaks via dump analysis.</li><li>Built PowerPivot models, pivot reports, Excel macros and VBA / COM add-ins.</li><li>Modernized legacy code (VB.NET to C#); integrated ERP, SOAP and SMTP.</li></ul>
+        
       </div></div>
     </div><div class="exp">
       <div class="exp-line1">
         <div class="exp-company">IAF Flight Test Center</div>
         <div class="exp-dates">Dec 2023 - Nov 2026 (3 yrs)</div>
       </div>
-      <div class="exp-meta">Lead Software Engineer • Israeli Air Force • Mandatory military service</div>
-      <ul class="bullets"><li>Built FastAPI / .ASP backends to interpret black boxes and model aircraft avionic blocks for ML analysis.</li><li>Data &amp; load heavy Debriefing and Decoding system integrating WASM, DuckDB, Jupyter kernels and NGINX.</li><li>Developed ML change point detection, regression and anomaly detection across timescale data.</li></ul>
-      <div class="job-skills">[Python, C#, JavaScript / TypeScript, ASP.NET, FastAPI, React, WASM, OpenShift, Jupyter]</div>
+      <div class="exp-meta">Lead Software Engineer</div>
+      <ul class="bullets"><li>Architected and built a data-heavy React system for decoding and debriefing flight data, unifying sources into one queryable layer for aerospace engineers.</li><li>Built FastAPI, ASP.NET, Node.js and RabbitMQ backends that interpret black boxes and model avionic blocks, with anomaly and change-point detection.</li><li>Sped up analysis of millions of rows with DuckDB in WASM and columnar files.</li><li>Built the security layer: OIDC / SSO, role-based and data-level permissions, service-to-service authentication, TLS and isolated Jupyter kernels.</li><li>Enabled custom analysis in Jupyter and Lua, with AI tools that help write scripts.</li><li>Ran production on OpenShift with CI/CD, and mentored developers.</li></ul>
+      <div class="job-skills">[Python, C#, TypeScript, Node.js, FastAPI, React, RabbitMQ, WASM, OpenShift, OIDC / SSO]</div>
       
     </div><div class="exp">
       <div class="exp-line1">
         <div class="exp-company">Freelance Full Stack</div>
-        <div class="exp-dates">Jan 2021 - Aug 2022 (1 yr 7 mos)</div>
+        <div class="exp-dates">Jan 2021 - Aug 2022 (1 yr 8 mos)</div>
       </div>
       <div class="exp-meta">Independent Developer</div>
-      <ul class="bullets"><li>Developed and maintained full-stack applications for multiple clients (blogs, websites &amp; apps).</li><li>Developed iOS applications in Swift, integrating native Android features and APIs.</li></ul>
-      <div class="job-skills">[Swift, JavaScript, React, Next.js, Node.js, SQLite, Firebase]</div>
+      <ul class="bullets"><li>Built full-stack sites and apps for clients; published Swift iOS apps (App Store).</li><li>Delivered end to end: Node.js, SQLite, Firebase, auth, payments, deployment.</li></ul>
+      
       
     </div>
   </div></main>
@@ -235,17 +228,17 @@ code { font-family: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, m
     <div class="section-label">Projects &amp; Volunteering</div>
     <div class="project">
     <div class="project-name">Unix-style 32-bit OS</div>
-    <div class="project-desc">A 32-bit operating system. The operating system features a FAT16 file system, a two-stage bootloader, a physical memory manager, and a command shell written in C and Assembly.</div>
+    <div class="project-desc">32-bit OS in C and x86 Assembly: two-stage bootloader, interrupts, device drivers, virtual memory with paging, system calls, FAT16 file system and a shell.</div>
     
   </div><div class="project">
     <div class="project-name">FPV Drone Lab</div>
-    <div class="project-desc">Quadcopters built from bare frames — ESC/motor soldering, wiring, flight-controller and VTX integration. Betaflight firmware contributions, EdgeTX Lua scripting, ExpressLRS link protocols, and PID and filter tuning.</div>
+    <div class="project-desc">Self-built quadcopters with Raspberry Pi and ESP32 onboard: computer vision for object tracking and landing markers, own code sending flight commands, GPS rescue, EdgeTX Lua scripts and Blackbox log tuning.</div>
     
   </div><div class="vol">
-      <div class="vol-role">Visiting Lecturer <span class="vol-tag">(Volunteering)</span></div>
-      <div class="vol-org">Magshimim</div>
-      <div class="vol-field">Education &bull; 1 year</div>
-      <div class="vol-note">Lecturing students on cyber &amp; networking concepts, helping them manage their time and giving supportive advice to push education.</div>
+      <div class="vol-role">Visiting Lecturer, Magshimim <span class="vol-tag">(Volunteering)</span></div>
+      
+      
+      <div class="vol-note">Taught students cyber and networking concepts for a year, and helped them manage their time.</div>
     </div>
   </div>
 
