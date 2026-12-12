@@ -66,7 +66,7 @@
           "title": "Lead AI Engineer",
           "dates": "Aug 2025 - present",
           "bullets": [
-            "Built a BI retrieval system and chat UI serving 50+ enterprise customers: RAG, CAG, Gemini, text-to-SQL, graph queries and automated CFO reports.",
+            "Built a BI retrieval and chat system for hundreds of enterprise customers: RAG, CAG, Gemini, text-to-SQL, graph queries, automated CFO reports.",
             "Designed a multi-agent harness: orchestration, routers, decision trees, context engineering, MCP servers for databases, documents and business systems.",
             "Built BigQuery pipelines and models over 1M+ rows: semantic search, embeddings, BigQuery ML, AI functions and anomaly detection.",
             "Fine-tuned Gemma (LoRA) and Gemini; built evaluations, hallucination detection and monitoring to improve accuracy and latency.",
