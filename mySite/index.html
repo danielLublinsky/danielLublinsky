@@ -61,23 +61,26 @@
       <li>
         Lead AI Engineer <span class="meta">· Aug 2025 – present</span>
         <ul class="bullets">
-          <li>Built a BI retrieval system and chat UI end to end, serving hundreds of enterprise customers: RAG, CAG, Gemini, text-to-SQL, graph queries and automated CFO reports.</li>
+          <li>Built a BI retrieval system and Next.js chat UI end to end, rolling out to hundreds of enterprise customers: RAG, CAG, Gemini, text-to-SQL and graph queries.</li>
           <li>Designed multi-agent flows and a reasoning harness: orchestration, routers, decision trees, context engineering, and MCP servers for databases, documents and business systems.</li>
           <li>Built BigQuery pipelines and data models over 1M+ rows of financial data: semantic search with embeddings, BigQuery ML, AI functions and anomaly detection.</li>
           <li>Fine-tuned Gemma (LoRA) and Gemini, and built evaluations, hallucination detection and monitoring to improve accuracy and latency.</li>
-          <li>Secured AI agents on sensitive data with data partitioning, user roles and access control.</li>
+          <li>Secured AI agents on sensitive data: tenant isolation, data partitioning, row-level security, SQL review pipelines, per-user tool permissions, guardrails and limits, Microsoft and Google SSO, and IAM service accounts.</li>
           <li>Design and run multi-client production services on Google Cloud and AWS: Cloud Storage, IAM, Microsoft identity, DNS, certificates and keys.</li>
         </ul>
       </li>
       <li>
         .NET Engineer <span class="meta">· Sep 2022</span>
         <ul class="bullets">
-          <li>Architected multi-threaded VB.NET / C# engines for data loading and PowerPivot cubes.</li>
-          <li>Built automated PowerPivot models, pivot reports, Excel macros and VBA / COM add-ins.</li>
-          <li>Built SQL Server bulk-loading pipelines over ODBC / OLE DB for large-scale financial data.</li>
-          <li>Resolved SQL Server locks, and .NET deadlocks and memory leaks via dump analysis.</li>
-          <li>Modernized legacy code: VB.NET to C#, newer .NET, dependency injection, faster I/O.</li>
-          <li>Integrated ERP and SOAP APIs and SMTP; deployed Windows services with PowerShell.</li>
+          <li>Architected and built from scratch a multi-threaded VB.NET / C# data ingestion engine that loads ERP systems, databases, files and APIs into SQL Server: 10M+ rows nightly for hundreds of enterprise customers.</li>
+          <li>Designed the ingestion flow for business-critical financial data with zero tolerance for data loss: parallel and incremental loads, streaming in batches, data cleaning and validation, transformation into reporting tables, and automatic retry and recovery.</li>
+          <li>Built the AWS management system for the Contiki desktop client: telemetry, central logging, error handling, health dashboards and alerts, licensing and remote configuration.</li>
+          <li>Built the release pipeline end to end: Git, GitHub Actions CI, automatic versioning, auto-updates, per-customer version control and rollback.</li>
+          <li>Engineered SQL Server bulk loading over ODBC / OLE DB to feed PowerPivot; resolved blocking and deadlocks with transaction isolation levels.</li>
+          <li>Built Excel tools: VBA / COM add-ins, PowerPivot manipulation and automated refresh.</li>
+          <li>Modernized legacy code: VB to C# .NET migrations, dependency injection, faster I/O.</li>
+          <li>PowerShell scripting: automated deployment, Windows services and client installs.</li>
+          <li>Integrated ERP and SOAP APIs and SMTP.</li>
         </ul>
       </li>
     </ul>
@@ -94,10 +97,11 @@
     </ul>
   </li>
   <li>
-    <b>Freelance Full Stack</b> — Independent Developer <span class="meta">· Jan 2021 – Aug 2022 (1 yr 8 mos)</span>
+    <b>Freelance Full Stack</b> — Contract Developer <span class="meta">· Jan 2021 – Aug 2022 (1 yr 8 mos)</span>
     <ul class="bullets">
-      <li>Built full-stack websites and apps for clients, and published Swift iOS apps on the App Store.</li>
-      <li>Delivered projects end to end: Node.js APIs, SQLite, Firebase, auth, payments, deployment.</li>
+      <li>Hired on contract to join client teams, build new features, and rescue struggling projects by fixing and shipping them.</li>
+      <li>Built React web apps in TypeScript for online stores, business systems and startup MVPs, with Node.js APIs, auth and payments.</li>
+      <li>Built consumer mobile apps in React Native and Swift with Node.js, Firebase and SQLite backends, and published iOS apps on the App Store.</li>
     </ul>
   </li>
 </ul>
@@ -113,18 +117,6 @@
   </li>
 </ul>
 
-<h2>Projects</h2>
-<ul>
-  <li>
-    <b><a href="https://github.com/danielLublinsky/OS_proj-2022-16bit">Unix-style 32-bit OS</a></b><br>
-    A 32-bit operating system in C and x86 Assembly: two-stage bootloader, interrupt handling, device drivers, physical memory manager, virtual memory with paging, system calls, FAT16 file system and a command shell.
-  </li>
-  <li>
-    <b>FPV Drone Lab</b><br>
-    Personal workshop for FPV quadcopters built from bare frames: ESC and motor soldering, wiring, flight-controller and VTX integration. Raspberry Pi and ESP32 onboard computers run computer vision for object tracking and landing markers, with my own code sending flight commands, plus GPS rescue. <a href="https://github.com/EdgeTX">EdgeTX</a> Lua scripts for telemetry, settings and alerts, <a href="https://github.com/ExpressLRS">ExpressLRS</a> radio links, <a href="https://github.com/betaflight/betaflight">Betaflight</a> setup and testing, PID and filter tuning from Blackbox logs, and electronics fault finding.
-  </li>
-</ul>
-
 <h2>Volunteering</h2>
 <ul>
   <li>
@@ -134,6 +126,18 @@
   <li>
     <b><a href="https://www.levechad.org">Lev Echad</a></b> (<span lang="he" dir="rtl">לב אחד</span>) — Volunteer <span class="meta">· 3 months, following the October 7, 2023 attack</span><br>
     Civilian emergency aid organization.
+  </li>
+</ul>
+
+<h2>Projects</h2>
+<ul>
+  <li>
+    <b><a href="https://github.com/danielLublinsky/OS_proj-2022-16bit">Unix-style 32-bit OS</a></b><br>
+    A 32-bit operating system in C and x86 Assembly: two-stage bootloader, interrupt handling, device drivers, physical memory manager, virtual memory with paging, system calls, FAT16 file system and a command shell.
+  </li>
+  <li>
+    <b>FPV Drone Lab</b><br>
+    Personal workshop for FPV quadcopters built from bare frames: ESC and motor soldering, wiring, flight-controller and VTX integration. Raspberry Pi and ESP32 onboard computers run computer vision for object tracking and landing markers, with my own code sending flight commands, plus GPS rescue. <a href="https://github.com/EdgeTX">EdgeTX</a> Lua scripts for telemetry, settings and alerts, <a href="https://github.com/ExpressLRS">ExpressLRS</a> radio links, <a href="https://github.com/betaflight/betaflight">Betaflight</a> setup and testing, PID and filter tuning from Blackbox logs, and electronics fault finding.
   </li>
 </ul>
 

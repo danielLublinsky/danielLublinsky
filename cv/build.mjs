@@ -62,7 +62,7 @@ const CSS = `
   --faint:   #9aa1ad;
   --rule:    #dfe3ea;
   --page-x:  14mm;
-  --page-y:  8mm;
+  --page-y:  6mm;
 }
 
 @page { size: A4; margin: 0; }
@@ -88,7 +88,7 @@ body {
 .contact-bar span { white-space: nowrap; }
 .contact-bar a { color: inherit; text-decoration: none; }
 
-.identity { margin: .7rem 0 .7rem; }
+.identity { margin: .55rem 0 .55rem; }
 .name { font-size: 23.5pt; font-weight: 700; letter-spacing: -.018em; line-height: 1.05; }
 .job-title {
   margin-top: .3rem; font-size: 9pt; font-weight: 600;
@@ -103,26 +103,26 @@ body {
   color: var(--text); padding-bottom: .3rem; margin-bottom: .55rem;
   border-bottom: 2px solid var(--accent);
 }
-.block + .block { margin-top: .75rem; }
+.block + .block { margin-top: .62rem; }
 
 /* ── skills (left rail) ── */
-.skill-group + .skill-group { margin-top: .48rem; }
+.skill-group + .skill-group { margin-top: .34rem; }
 .skill-group-name { font-size: 9pt; font-weight: 700; color: var(--accent); margin-bottom: .14rem; }
 .skill-list { list-style: none; font-size: 8.8pt; color: #3b4047; }
 .skill-list li { line-height: 1.36; }
 
 /* ── experience ── */
 .exp { break-inside: avoid; }
-.exp + .exp { margin-top: .5rem; padding-top: .5rem; border-top: 1px solid var(--rule); }
+.exp + .exp { margin-top: .42rem; padding-top: .42rem; border-top: 1px solid var(--rule); }
 .exp-line1 { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
 .exp-company { font-size: 10.4pt; font-weight: 700; }
 .exp-dates { font-size: 8.4pt; color: var(--muted); white-space: nowrap; }
 .exp-meta { font-size: 8.8pt; color: var(--muted); margin-top: .08rem; }
 
 /* nested roles under one employer */
-.roles { margin-top: .5rem; padding-left: .85rem; }
+.roles { margin-top: .38rem; padding-left: .85rem; }
 .role { position: relative; }
-.role + .role { margin-top: .5rem; }
+.role + .role { margin-top: .42rem; }
 .role::before {
   content: ''; position: absolute; left: -.85rem; top: 3.8pt;
   width: 4.6pt; height: 4.6pt; border-radius: 50%; box-sizing: border-box;
@@ -133,7 +133,7 @@ body {
 .role-dates { font-size: 8.2pt; color: var(--faint); white-space: nowrap; }
 
 .bullets { list-style: none; margin-top: .3rem; }
-.bullets li { position: relative; padding-left: .72rem; margin-bottom: 0.15rem; font-size: 9.5pt; line-height: 1.25; color: #3b4047; }
+.bullets li { position: relative; padding-left: .72rem; margin-bottom: 0.15rem; font-size: 9.5pt; line-height: 1.22; color: #3b4047; }
 .bullets li:last-child { margin-bottom: 0; }
 .bullets li::before { content: '•'; position: absolute; left: 0; color: var(--accent); }
 
@@ -148,19 +148,19 @@ body {
 
 /* ── education + volunteering (same compact sidebar shape) ── */
 .edu, .vol { break-inside: avoid; }
-.edu + .edu { margin-top: .62rem; }
+.edu + .edu { margin-top: .5rem; }
 .edu-school { font-size: 9pt; font-weight: 700; }
-.vol-role { font-size: 9.6pt; font-weight: 700; }
+.vol-role { font-size: 9pt; font-weight: 700; }
 .vol-tag { font-size: 8.4pt; font-weight: 500; color: var(--text); }
-.project + .vol, .vol + .vol { margin-top: .35rem; }
+.vol + .vol { margin-top: .35rem; }
 .edu-degree { font-size: 8.8pt; color: #3b4047; margin-top: .02rem; }
 .vol-org { color: #3b4047; margin-top: .02rem; }
 .edu-dates, .vol-field { font-size: 8pt; color: var(--faint); margin-top: .06rem; }
 .edu-note { font-size: 8.4pt; color: #5b6271; margin-top: .14rem; }
-.vol-note { color: #3b4047; margin-top: .12rem; }
+.vol-note { font-size: 8.4pt; color: #5b6271; margin-top: .14rem; }
 
-/* ── full-width bands below the two columns ── */
-.band { margin-top: .55rem; padding-top: .5rem; border-top: 1px solid var(--rule); break-inside: avoid; }
+/* ── full-width band below the two columns ── */
+.band { margin-top: .6rem; break-inside: avoid; }
 
 /* ── background (top of page, above the columns) ── */
 .background { margin-bottom: 1.0rem; }
@@ -222,10 +222,10 @@ function renderProjects(projects = []) {
 }
 
 function renderProjectsBand(cv) {
-  const body = renderProjects(cv.projects || []) + renderVolunteering(cv.volunteering || []);
+  const body = renderProjects(cv.projects || []);
   if (!body) return '';
   return `<div class="band">
-    <div class="section-label">Projects &amp; Volunteering</div>
+    <div class="section-label">Projects</div>
     ${body}
   </div>`;
 }
@@ -245,12 +245,15 @@ function renderEducation(education = []) {
 
 function renderVolunteering(volunteering = []) {
   if (!volunteering.length) return '';
-  return volunteering.map((v) => `<div class="vol">
+  return `<div class="block">
+    <div class="section-label">Volunteering</div>
+    ${volunteering.map((v) => `<div class="vol">
       <div class="vol-role">${rich(v.role)}${v.tag ? ` <span class="vol-tag">(${rich(v.tag)})</span>` : ''}</div>
       ${v.org ? `<div class="vol-org">${rich(v.org)}</div>` : ''}
       ${(v.field || v.length) ? `<div class="vol-field">${[v.field, v.length].filter(Boolean).map(rich).join(' &bull; ')}</div>` : ''}
       ${v.note ? `<div class="vol-note">${rich(v.note)}</div>` : ''}
-    </div>`).join('');
+    </div>`).join('')}
+  </div>`;
 }
 
 function renderHTML(cv) {
@@ -283,6 +286,7 @@ function renderHTML(cv) {
     <aside>
       ${renderSkills(cv.skills)}
       ${renderEducation(cv.education)}
+      ${renderVolunteering(cv.volunteering)}
     </aside>
     <main>${renderExperience(cv.experience)}</main>
   </div>

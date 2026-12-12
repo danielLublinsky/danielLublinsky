@@ -24,7 +24,7 @@
       "items": [
         "Google Cloud: IAM, Vertex AI,",
         "Cloud Run, Cloud Storage",
-        "AWS: IAM, S3, SES",
+        "AWS: IAM, S3, SES, Lightsail",
         "Microsoft Entra, OIDC, SSO",
         "DNS, certificates, keys",
         "Docker, OpenShift, NGINX, IIS",
@@ -44,7 +44,7 @@
       "group": "Languages",
       "items": [
         "Python, TypeScript, SQL",
-        "C#, VB.NET, VBA",
+        "C#, VB.NET, VBA, PowerShell",
         "Rust, C / C++, x86 ASM"
       ]
     },
@@ -66,11 +66,11 @@
           "title": "Lead AI Engineer",
           "dates": "Aug 2025 - present",
           "bullets": [
-            "Built a BI retrieval and chat system for hundreds of enterprise customers: RAG, CAG, Gemini, text-to-SQL, graph queries, automated CFO reports.",
+            "Built a Next.js BI chat system rolling out to hundreds of enterprise customers: RAG, CAG, Gemini, text-to-SQL and graph queries.",
             "Designed a multi-agent harness: orchestration, routers, decision trees, context engineering, MCP servers for databases, documents and business systems.",
             "Built BigQuery pipelines and models over 1M+ rows: semantic search, embeddings, BigQuery ML, AI functions and anomaly detection.",
             "Fine-tuned Gemma (LoRA) and Gemini; built evaluations, hallucination detection and monitoring to improve accuracy and latency.",
-            "Secured agents on sensitive data: data partitioning, roles and access control.",
+            "Secured agents on sensitive data: tenant isolation, row-level security, SQL review pipelines, tool permissions, guardrails, SSO and IAM.",
             "Design and run multi-client production services on Google Cloud and AWS: IAM, Microsoft identity, DNS, certificates and keys."
           ],
           "skills": ["Python", "TypeScript", "SQL", "MCP", "RAG", "Context Engineering", "Gemini", "BigQuery", "GCP", "AWS"]
@@ -79,11 +79,10 @@
           "title": ".NET Engineer",
           "dates": "Sep 2022",
           "bullets": [
-            "Architected multi-threaded VB.NET / C# data-loading and PowerPivot engines.",
-            "Built SQL Server bulk loading over ODBC / OLE DB; fixed locking issues.",
-            "Resolved .NET deadlocks and memory leaks via dump analysis.",
-            "Built PowerPivot models, pivot reports, Excel macros and VBA / COM add-ins.",
-            "Modernized legacy code (VB.NET to C#); integrated ERP, SOAP and SMTP."
+            "Architected a multi-threaded VB.NET / C# ingestion engine: ERPs, databases, files and APIs into SQL Server; 10M+ rows nightly for hundreds of customers.",
+            "Engineered SQL Server bulk loading (ODBC / OLE DB) for critical financial data with zero tolerance for data loss; resolved deadlocks with isolation levels.",
+            "Built the AWS management system for the Contiki desktop client: telemetry, alerts, licensing, auto-updates, rollback, remote config, GitHub Actions CI.",
+            "Built Excel tools (VBA / COM add-ins, PowerPivot manipulation); PowerShell scripting and VB to C# .NET migrations."
           ]
         }
       ]
@@ -105,10 +104,11 @@
     {
       "company": "Freelance Full Stack",
       "dates": "Jan 2021 - Aug 2022 (1 yr 8 mos)",
-      "meta": "Independent Developer",
+      "meta": "Contract Developer",
       "bullets": [
-        "Built full-stack sites and apps for clients; published Swift iOS apps (App Store).",
-        "Delivered end to end: Node.js, SQLite, Firebase, auth, payments, deployment."
+        "Hired to join client teams, build new features and rescue struggling projects.",
+        "Built React web apps and Node.js APIs for online stores and business systems.",
+        "Built React Native and Swift mobile apps (App Store) with Firebase and SQLite."
       ]
     }
   ],
@@ -139,8 +139,7 @@
   "volunteering": [
     {
       "role": "Visiting Lecturer, Magshimim",
-      "note": "Taught students cyber and networking concepts for a year, and helped them manage their time.",
-      "tag": "Volunteering"
+      "note": "Taught students cyber, networking and time management for a year."
     }
   ]
 }
