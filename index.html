@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daniel Lublinsky</title>
+  <meta name="description" content="Daniel Lublinsky — software engineer. Background, experience, education, projects and volunteering.">
+  <style>
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #fff;
+      color: #333;
+      font-family: Consolas, Menlo, Monaco, "Liberation Mono", "DejaVu Sans Mono", monospace;
+      font-size: 14px;
+      line-height: 20px;
+      -webkit-font-smoothing: antialiased;
+    }
+    @media (min-width: 992px) { body { padding: 35px 50px; } }
+
+    main { max-width: 640px; margin: 0 auto; }
+
+    h1 { margin: 0 0 10px; font-size: 30px; line-height: 1.2; font-weight: 900; color: #111; }
+    h2 { margin: 32px 0 10px; font-size: 16px; line-height: 1.25; color: #111; }
+    p  { margin: 0 0 10px; }
+
+    ul { margin: 0; padding-left: 20px; }
+    li { margin: 0 0 12px; overflow-wrap: break-word; }
+    li ul { margin-top: 8px; }
+    li li { margin-bottom: 8px; }
+    ul.bullets { margin-top: 4px; }
+    ul.bullets li { margin-bottom: 4px; }
+
+    a { color: inherit; text-decoration: none; border-bottom: 1px solid #b9c8ff; }
+    a:hover { color: #2a5cff; border-bottom-color: #2a5cff; }
+    a:focus-visible { outline: 2px solid #2a5cff; outline-offset: 2px; }
+
+    .contact { color: #555; }
+    .meta { color: #777; }
+  </style>
+</head>
+<body>
+<main>
+
+<h1>Daniel Lublinsky</h1>
+<p class="contact">
+  Beersheva, Israel · <a href="tel:+972532409905">0532409905</a> · <a href="mailto:daniellublinsky39@gmail.com">daniellublinsky39@gmail.com</a><br>
+  <a href="https://github.com/danielLublinsky">GitHub</a> · <a href="https://www.linkedin.com/in/daniel-lublinsky-15897a265/">LinkedIn</a> · <a href="daniel_lublinsky_cv.pdf">CV (PDF)</a>
+</p>
+
+<h2>Background</h2>
+<p>American senior software engineer with 5+ years of experience. I build backend, data, cloud, AI and low-level systems (.NET, Python, GCP, AWS), an operating system in C and Assembly, and drones. Fluent in Hebrew, English, Russian and Arch.</p>
+
+<h2>Experience</h2>
+<ul>
+  <li>
+    <b><a href="https://www.contiki.co.il">Contiki I.T</a></b> <span class="meta">— Sep 2022 – present (4 yrs 4 mos)</span>
+    <ul>
+      <li>
+        Lead AI Engineer <span class="meta">· Aug 2025 – present</span>
+        <ul class="bullets">
+          <li>Built a Next.js BI chat system rolling out to hundreds of enterprise customers: RAG, CAG, Gemini, text-to-SQL and graph queries.</li>
+          <li>Designed a multi-agent harness: orchestration, routers, decision trees, context engineering, MCP servers for databases, documents and business systems.</li>
+          <li>Built BigQuery pipelines and models over 1M+ rows: semantic search, embeddings, BigQuery ML, AI functions and anomaly detection.</li>
+          <li>Fine-tuned Gemma (LoRA) and Gemini; built evaluations, hallucination detection and monitoring to improve accuracy and latency.</li>
+          <li>Secured agents on sensitive data: tenant isolation, row-level security, SQL review pipelines, tool permissions, guardrails, SSO and IAM.</li>
+          <li>Design and run multi-client production services on Google Cloud and AWS: IAM, Microsoft identity, DNS, certificates and keys.</li>
+        </ul>
+      </li>
+      <li>
+        .NET Engineer <span class="meta">· Sep 2022</span>
+        <ul class="bullets">
+          <li>Architected a multi-threaded VB.NET / C# ingestion engine: ERPs, databases, files and APIs into SQL Server; 10M+ rows nightly for hundreds of customers.</li>
+          <li>Engineered SQL Server bulk loading (ODBC / OLE DB) for critical financial data with zero tolerance for data loss; resolved deadlocks with isolation levels.</li>
+          <li>Built the AWS management system for the Contiki desktop client: telemetry, alerts, licensing, auto-updates, rollback, remote config, GitHub Actions CI.</li>
+          <li>Built Excel tools (VBA / COM add-ins, PowerPivot manipulation); PowerShell scripting and VB to C# .NET migrations.</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <b>IAF Flight Test Center</b> — Lead Software Engineer <span class="meta">· Dec 2023 – Nov 2026 (3 yrs)</span>
+    <ul class="bullets">
+      <li>Architected and built a data-heavy React system for decoding and debriefing flight data, unifying sources into one queryable layer for aerospace engineers.</li>
+      <li>Built FastAPI, ASP.NET, Node.js and RabbitMQ backends that interpret black boxes and model avionic blocks, with anomaly and change-point detection.</li>
+      <li>Sped up analysis of millions of rows with DuckDB in WASM and columnar files.</li>
+      <li>Built the security layer: OIDC / SSO, role-based and data-level permissions, service-to-service authentication, TLS and isolated Jupyter kernels.</li>
+      <li>Enabled custom analysis in Jupyter and Lua, with AI tools that help write scripts.</li>
+      <li>Ran production on OpenShift with CI/CD, and mentored developers.</li>
+    </ul>
+  </li>
+  <li>
+    <b>Freelance Full Stack</b> — Contract Developer <span class="meta">· Jan 2021 – Aug 2022 (1 yr 8 mos)</span>
+    <ul class="bullets">
+      <li>Hired to join client teams, build new features and rescue struggling projects.</li>
+      <li>Built React web apps and Node.js APIs for online stores and business systems.</li>
+      <li>Built React Native and Swift mobile apps (App Store) with Firebase and SQLite.</li>
+    </ul>
+  </li>
+</ul>
+
+<h2>Education</h2>
+<ul>
+  <li>
+    <b><a href="https://www.openu.ac.il">The Open University of Israel</a></b> — B.Sc. Computer Science <span class="meta">· Jul 2026 – present (in progress)</span>
+  </li>
+  <li>
+    <b><a href="https://www.magshimim.cyber.org.il">Magshimim</a></b> — National cyber education <span class="meta">· Oct 2021 – Aug 2023</span><br>
+    C / C++, networking and security: sockets, threads, Windows internals, network attacks, packet analysis, reverse engineering, cryptography.
+  </li>
+</ul>
+
+<h2>Volunteering</h2>
+<ul>
+  <li>
+    <b><a href="https://www.magshimim.cyber.org.il">Magshimim</a></b> — Visiting Lecturer <span class="meta">· Education · 1 year</span><br>
+    Taught students cyber, networking and time management for a year.
+  </li>
+  <li>
+    <b><a href="https://www.levechad.org">Lev Echad</a></b> (<span lang="he" dir="rtl">לב אחד</span>) — Volunteer <span class="meta">· 3 months, following the October 7, 2023 attack</span><br>
+    Civilian emergency aid organization.
+  </li>
+</ul>
+
+<h2>Projects</h2>
+<ul>
+  <li>
+    <b><a href="https://github.com/danielLublinsky/OS_proj-2022-16bit">Unix-style 32-bit OS</a></b><br>
+    32-bit OS in C and x86 Assembly: two-stage bootloader, interrupts, device drivers, virtual memory with paging, system calls, FAT16 file system and a shell.
+  </li>
+  <li>
+    <b>FPV Drone Lab</b><br>
+    Self-built quadcopters with Raspberry Pi and ESP32 onboard: computer vision for object tracking and landing markers, own code sending flight commands, GPS rescue, <a href="https://github.com/EdgeTX">EdgeTX</a> Lua scripts and Blackbox log tuning.
+  </li>
+</ul>
+
+</main>
+</body>
+</html>
