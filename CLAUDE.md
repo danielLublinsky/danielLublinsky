@@ -21,7 +21,9 @@ you touched.
 The wording does not have to match verbatim — the CV has a skills column and per-job tech
 tags that the site deliberately omits — but the *facts* must: company names, titles, date
 ranges, employment type, locations. Never leave a title updated in one and stale in the other.
-Experience bullets are currently identical in both; keep them that way.
+Experience bullets, project descriptions and education/volunteering notes are currently
+identical in both; keep them that way. One deliberate exception: the Lev Echad volunteering
+entry is on the site only — don't add it to the CV or remove it from the site.
 
 LinkedIn is the upstream source of truth for employment facts. The user usually supplies it
 as a screenshot; transcribe it rather than inventing phrasing.
